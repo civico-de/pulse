@@ -22,7 +22,6 @@ parameters:
 			# phpstan-tests.neon.dist analyses the suite in a second pass
 			- tests (?)
 		analyseAndScan:
-			- phpstanBootstrap.php
 			# ckdeps config; its analyser classes exist only in the image's toolbelt
 			- composer-dependency-analyser.php
 			- vendor (?)
@@ -38,7 +37,8 @@ parameters:
 		# class.notFound and the whole fluent chain after it degrades to mixed.
 		- /var/www/html/core/ext
 	bootstrapFiles:
-		- phpstanBootstrap.php
+		# Core, its ext packages and the info.xml <requires>, shipped in the image.
+		- /opt/civikitchen/toolbelt/phpstan-config/bootstrap.php
 	# ignoreErrors: only ever narrowly scoped (identifier + path + count) and
 	# carrying a comment that says WHY the report is wrong — never blanket
 	# patterns, never a baseline file.
