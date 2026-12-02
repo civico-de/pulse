@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-02
+
+### Fixed
+
+- The fatal errors check on Drupal shows type, function, file and line of the latest watchdog entry instead of its raw placeholders. The error text itself is left out, since it may carry request data.
+
 ## [0.11.1] - 2026-11-19
 
 ### Changed
@@ -40,7 +46,8 @@
 - A host status file through which a host reports backups and other host-side jobs.
 - Support for Standalone, Drupal and WordPress.
 
-[Unreleased]: https://github.com/civico-de/pulse/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/civico-de/pulse/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/civico-de/pulse/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/civico-de/pulse/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/civico-de/pulse/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/civico-de/pulse/compare/v0.10.1...v0.10.2
