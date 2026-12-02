@@ -99,7 +99,7 @@ When one file covers several CiviCRM instances, set `pulse_host_status_environme
 
 ## pulse_fatal_errors
 
-The message appears on PHP fatal errors within the last `pulse_error_window` minutes, 60 by default. On Drupal with the dblog module, it counts watchdog entries of type php at severity error or worse, read through Drupal's own database connection. Everywhere else, it scans the end of recently changed CiviCRM log files in ConfigAndLog for fatal error markers.
+The message appears on PHP fatal errors within the last `pulse_error_window` minutes, 60 by default. On Drupal with the dblog module, it counts watchdog entries of type php at severity error or worse, read through Drupal's own database connection. The message names type, function, file and line of the latest entry; the error text itself is left out, since it can carry request data. Everywhere else, it scans the end of recently changed CiviCRM log files in ConfigAndLog for fatal error markers.
 
 The message clears once a whole window has passed without a new fatal error.
 

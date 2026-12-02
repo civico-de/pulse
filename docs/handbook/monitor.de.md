@@ -99,7 +99,7 @@ Deckt eine Datei mehrere CiviCRM-Instanzen ab, setzen Sie `pulse_host_status_env
 
 ## pulse_fatal_errors
 
-Der Check schlägt bei fatalen PHP-Fehlern innerhalb der letzten `pulse_error_window` Minuten fehl, standardmäßig 60. Unter Drupal mit dem Modul dblog zählt er Watchdog-Einträge vom Typ php mit dem Schweregrad error oder schlimmer und liest sie über die Datenbankverbindung von Drupal selbst. Überall sonst durchsucht er das Ende kürzlich geänderter CiviCRM-Logdateien in ConfigAndLog nach Markierungen fataler Fehler.
+Der Check schlägt bei fatalen PHP-Fehlern innerhalb der letzten `pulse_error_window` Minuten fehl, standardmäßig 60. Unter Drupal mit dem Modul dblog zählt er Watchdog-Einträge vom Typ php mit dem Schweregrad error oder schlimmer und liest sie über die Datenbankverbindung von Drupal selbst. Die Meldung nennt Typ, Funktion, Datei und Zeile des jüngsten Eintrags; den Fehlertext selbst lässt sie weg, weil er Daten aus Anfragen enthalten kann. Überall sonst durchsucht er das Ende kürzlich geänderter CiviCRM-Logdateien in ConfigAndLog nach Markierungen fataler Fehler.
 
 Die Meldung verschwindet, sobald ein ganzes Fenster ohne neuen fatalen Fehler vergangen ist.
 

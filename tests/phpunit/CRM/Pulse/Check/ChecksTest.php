@@ -363,6 +363,32 @@ class CRM_Pulse_Check_ChecksTest extends TestCase {
     $this->assertSame(0, CRM_Pulse_Check_FatalErrors::countFatalMarkers('all quiet [warning] meh'));
   }
 
+  public function testWatchdogEntryShowsLocationButNotTheErrorText(): void {
+    $variables = serialize([
+      '%type' => 'CRM_Core_Exception',
+      '@message' => "Invalid value 'someone@example.org'",
+      '%function' => 'Civi\Api4\Query\Api4SelectQuery->getField()',
+      '%file' => '/var/www/Api4SelectQuery.php',
+      '%line' => 432,
+      '@backtrace_string' => '#0 secret frame',
+      'severity_level' => 3,
+    ]);
+    $text = CRM_Pulse_Check_FatalErrors::describeWatchdogEntry(
+      '%type: @message in %function (line %line of %file).',
+      $variables,
+    );
+    $this->assertSame(
+      'CRM_Core_Exception: … in Civi\Api4\Query\Api4SelectQuery->getField() (line 432 of /var/www/Api4SelectQuery.php).',
+      $text,
+    );
+  }
+
+  public function testWatchdogEntryWithUnreadableVariablesKeepsTheTemplate(): void {
+    $template = '%type: @message in %function (line %line of %file).';
+    $this->assertSame($template, CRM_Pulse_Check_FatalErrors::describeWatchdogEntry($template, ''));
+    $this->assertSame($template, CRM_Pulse_Check_FatalErrors::describeWatchdogEntry($template, 'not serialized'));
+  }
+
   public function testCivirulesErrorMarkerCounting(): void {
     // Der Auslöser vom 23.07.: Regel-Abbruch wegen kaputtem condition_link
     // landet als [error]-Zeile — pulse_fatal_errors ignoriert die, dieser

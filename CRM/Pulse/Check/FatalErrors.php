@@ -71,17 +71,47 @@ class CRM_Pulse_Check_FatalErrors {
     if ($count === 0) {
       return ['status' => 'ok'];
     }
-    $latest = self::fetchField($db->query(
-      "SELECT message FROM {watchdog} WHERE type = 'php' AND severity <= :sev AND timestamp >= :since ORDER BY wid DESC",
+    $statement = $db->query(
+      "SELECT message, variables FROM {watchdog} WHERE type = 'php' AND severity <= :sev AND timestamp >= :since ORDER BY wid DESC",
       [':sev' => self::DRUPAL_MAX_SEVERITY, ':since' => $since],
-    ));
+    );
+    $latest = is_object($statement) && method_exists($statement, 'fetchAssoc') ? $statement->fetchAssoc() : NULL;
+    $latest = is_array($latest) ? $latest : [];
     return [
       'status' => 'fail',
       'detail' => CRM_Pulse_Util::ts(
         '%1 PHP error(s) in watchdog (last %2 min), latest: %3',
-        [1 => $count, 2 => $windowMinutes, 3 => mb_substr(Cast::toString($latest), 0, 200)],
+        [
+          1 => $count,
+          2 => $windowMinutes,
+          3 => mb_substr(
+            self::describeWatchdogEntry(
+              Cast::toString($latest['message'] ?? ''),
+              Cast::toString($latest['variables'] ?? ''),
+            ),
+            0,
+            300,
+          ),
+        ],
       ),
     ];
+  }
+
+  /**
+   * Fill a watchdog message template with the error's location. The error text itself
+   * (and any other placeholder) becomes "…": it may carry request data into alerts.
+   */
+  public static function describeWatchdogEntry(string $message, string $variables): string {
+    // A mangled row must not raise a notice inside a check; FALSE is handled below.
+    // @mago-expect lint:no-error-control-operator
+    $values = $variables === '' ? FALSE : @unserialize($variables, ['allowed_classes' => FALSE]);
+    $values = is_array($values) ? $values : [];
+    $replace = [];
+    foreach ($values as $key => $value) {
+      $shown = in_array($key, ['%type', '%function', '%file', '%line'], TRUE) && is_scalar($value);
+      $replace[(string) $key] = $shown ? (string) $value : '…';
+    }
+    return strtr($message, $replace);
   }
 
   /**
