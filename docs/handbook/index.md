@@ -8,7 +8,7 @@ title: pulse
 
 > **Status: beta.** The features are complete; details can still change between releases.
 
-pulse tells an uptime monitor whether a CiviCRM site is really alive. It adds a token-protected URL that Uptime Kuma, Nagios, Icinga or any other HTTP monitor can poll. A successful answer proves more than a static page could. The web server, PHP, the CMS and CiviCRM booted, the database answered, and cron ran recently.
+pulse tells an uptime monitor whether a CiviCRM site is really alive. It adds a token-protected URL that Uptime Kuma, Nagios, Icinga or any other HTTP monitor can poll. A successful answer proves more than a static page could. The web server, PHP, the CMS and CiviCRM booted, the database answered, and, when the cron check is enabled, cron ran recently.
 
 pulse also reports problems that are not outages as messages on CiviCRM's system status page. Its status checks cover pending updates, stuck scheduled jobs and queues, failed payment webhooks, low disk space, PHP fatal errors, broken CiviRules configuration, duplicate contacts and host-side backups.
 
@@ -28,13 +28,19 @@ cv ext:enable pulse
 
 ## First steps
 
-The endpoint refuses every request until a token is set. Generate one and store it:
+For a new installation, run these commands from your CiviCRM site directory.
+Replace `example.org` with your site. The same token configures pulse and
+authenticates the first request.
 
 ```bash
-cv api4 Setting.set +v pulse_token="$(openssl rand -hex 24)"
+pulse_token="$(openssl rand -hex 24)"
+cv api4 Setting.set +v pulse_token="$pulse_token" --out=none
+curl -i -H "X-Pulse-Token: $pulse_token" https://example.org/civicrm/pulse
 ```
 
-Point your monitor at `https://example.org/civicrm/pulse`, with your site's address in place of example.org. Send the token in the `X-Pulse-Token` header and expect HTTP 200. Uptime Kuma's HTTP(s) monitor accepts the status codes 200 to 299 by default, so it needs no further setup.
+Configure your monitor with the same URL and header value. HTTP 200 means
+the enabled checks passed. HTTP 403 means the supplied token is missing or
+incorrect. HTTP 503 means a check failed or pulse has no configured token.
 
 By default, the endpoint fails when cron has not run for 60 minutes. To allow a longer gap, set the limit in minutes:
 

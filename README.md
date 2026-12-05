@@ -4,7 +4,7 @@
 
 > **Status: beta.** The features are complete; details can still change between releases.
 
-pulse is a CiviCRM extension that tells an uptime monitor whether a site is really alive. It adds a token-protected URL for Uptime Kuma, Nagios, Icinga or any other HTTP monitor. A successful answer means the web server, PHP, the CMS and CiviCRM booted, the database answered and cron ran recently.
+pulse is a CiviCRM extension that tells an uptime monitor whether a site is really alive. It adds a token-protected URL for Uptime Kuma, Nagios, Icinga or any other HTTP monitor. A successful answer means the web server, PHP, the CMS and CiviCRM booted, the database answered and, when the cron check is enabled, cron ran recently.
 
 pulse also reports problems that are not outages as messages on CiviCRM's system status page, which the [herald](https://github.com/civico-de/herald) extension can alert on. Its status checks cover pending updates, stuck jobs and queues, failed payment webhooks, disk space, PHP fatal errors, broken CiviRules configuration and duplicate contacts. A host can report backups and other host-side jobs to pulse through a status file.
 
@@ -28,19 +28,19 @@ A git checkout has no `vendor/` directory. Run `composer install --no-dev` in it
 
 ## Example
 
-The endpoint refuses every request until a token is set. Generate one and store it:
+For a new installation, run these commands from your CiviCRM site directory.
+Replace `example.org` with your site. The same token configures pulse and
+authenticates the first request.
 
 ```bash
-cv api4 Setting.set +v pulse_token="$(openssl rand -hex 24)"
+pulse_token="$(openssl rand -hex 24)"
+cv api4 Setting.set +v pulse_token="$pulse_token" --out=none
+curl -i -H "X-Pulse-Token: $pulse_token" https://example.org/civicrm/pulse
 ```
 
-Then poll the endpoint with the token:
-
-```bash
-curl -H 'X-Pulse-Token: <token>' https://example.org/civicrm/pulse
-```
-
-The answer is HTTP 200 when every check passes and 503 otherwise.
+Configure your monitor with the same URL and header value. HTTP 200 means
+the enabled checks passed. HTTP 403 means the supplied token is missing or
+incorrect. HTTP 503 means a check failed or pulse has no configured token.
 
 ## Documentation
 

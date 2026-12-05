@@ -8,7 +8,7 @@ title: pulse
 
 > **Status: Beta.** Der Funktionsumfang steht; Einzelheiten können sich zwischen Releases noch ändern.
 
-pulse sagt einem Uptime-Monitor, ob eine CiviCRM-Site wirklich lebt. Die Extension stellt eine tokengeschützte URL bereit, die Uptime Kuma, Nagios, Icinga oder jeder andere HTTP-Monitor abfragen kann. Eine erfolgreiche Antwort beweist mehr als eine statische Seite. Webserver, PHP, das CMS und CiviCRM sind gestartet, die Datenbank hat geantwortet, und Cron ist vor Kurzem gelaufen.
+pulse sagt einem Uptime-Monitor, ob eine CiviCRM-Site wirklich lebt. Die Extension stellt eine tokengeschützte URL bereit, die Uptime Kuma, Nagios, Icinga oder jeder andere HTTP-Monitor abfragen kann. Eine erfolgreiche Antwort beweist mehr als eine statische Seite. Webserver, PHP, das CMS und CiviCRM sind gestartet, die Datenbank hat geantwortet, und bei aktivierter Cron-Prüfung ist Cron vor Kurzem gelaufen.
 
 pulse meldet auch Probleme, die keine Ausfälle sind, als Meldungen auf der Seite Systemstatus von CiviCRM. Seine Status-Checks erfassen ausstehende Updates, hängende geplante Jobs und Queues, fehlgeschlagene Payment-Webhooks, knappen Speicherplatz, fatale PHP-Fehler, eine defekte CiviRules-Konfiguration, doppelte Kontakte und Backups auf dem Host.
 
@@ -28,13 +28,15 @@ cv ext:enable pulse
 
 ## Erste Schritte
 
-Der Endpunkt lehnt jede Anfrage ab, solange kein Token gesetzt ist. Erzeugen Sie eines und speichern Sie es:
+Führen Sie die folgenden Befehle bei der Ersteinrichtung im Verzeichnis Ihrer CiviCRM-Site aus. Ersetzen Sie `example.org` durch Ihre Domain. Beide Befehle verwenden dasselbe Token für die Einrichtung und die erste Abfrage.
 
 ```bash
-cv api4 Setting.set +v pulse_token="$(openssl rand -hex 24)"
+pulse_token="$(openssl rand -hex 24)"
+cv api4 Setting.set +v pulse_token="$pulse_token" --out=none
+curl -i -H "X-Pulse-Token: $pulse_token" https://example.org/civicrm/pulse
 ```
 
-Richten Sie Ihren Monitor auf `https://example.org/civicrm/pulse` und setzen Sie die Adresse Ihrer Site an die Stelle von example.org. Senden Sie das Token im Header `X-Pulse-Token` und erwarten Sie HTTP 200. Der HTTP(s)-Monitor von Uptime Kuma akzeptiert standardmäßig die Statuscodes 200 bis 299 und braucht daher keine weitere Einrichtung.
+Tragen Sie dieselbe URL und denselben Header-Wert im Monitor ein. HTTP 200 bedeutet, dass die aktivierten Prüfungen erfolgreich waren. Bei HTTP 403 fehlt das Token in der Anfrage oder es ist falsch. Bei HTTP 503 ist eine Prüfung fehlgeschlagen oder in pulse ist kein Token hinterlegt.
 
 Standardmäßig schlägt der Endpunkt fehl, wenn Cron 60 Minuten lang nicht gelaufen ist. Für eine längere Pause setzen Sie die Grenze in Minuten:
 
