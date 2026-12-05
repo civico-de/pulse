@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+### Changed
+
+- First stable release. The monitoring guide includes a first endpoint check and screenshots of the endpoint response and duplicate-contact warning.
+
 ## [0.11.2] - 2026-12-02
 
 ### Fixed
@@ -46,7 +52,8 @@
 - A host status file through which a host reports backups and other host-side jobs.
 - Support for Standalone, Drupal and WordPress.
 
-[Unreleased]: https://github.com/civico-de/pulse/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/civico-de/pulse/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/civico-de/pulse/compare/v0.11.2...v1.0.0
 [0.11.2]: https://github.com/civico-de/pulse/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/civico-de/pulse/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/civico-de/pulse/compare/v0.10.2...v0.11.0
