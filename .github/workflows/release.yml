@@ -29,3 +29,6 @@ jobs:
       # vendor/ is not committed; the archive carries the prefixed production
       # tree pulse.php loads.
       composer_install: true
+      mirror_url: https://lab.civicrm.org/extensions/pulse.git
+    secrets:
+      mirror_token: ${{ secrets.MIRROR_TOKEN }}
