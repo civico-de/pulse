@@ -8,6 +8,8 @@ pulse is a CiviCRM extension that tells an uptime monitor whether a site is real
 
 pulse also reports problems that are not outages as messages on CiviCRM's system status page, which the [herald](https://github.com/civico-de/herald) extension can alert on. Its status checks cover pending updates, stuck jobs and queues, failed payment webhooks, disk space, PHP fatal errors, broken CiviRules configuration and duplicate contacts. A host can report backups and other host-side jobs to pulse through a status file.
 
+![CiviCRM System Status warning showing the number of possible duplicates, the threshold and a pair of contact IDs](docs/handbook/images/duplicate-warning.png)
+
 pulse works on Standalone, Drupal and WordPress.
 
 Documentation: https://civico-de.github.io/pulse/
@@ -41,6 +43,8 @@ curl -i -H "X-Pulse-Token: $pulse_token" https://example.org/civicrm/pulse
 Configure your monitor with the same URL and header value. HTTP 200 means
 the enabled checks passed. HTTP 403 means the supplied token is missing or
 incorrect. HTTP 503 means a check failed or pulse has no configured token.
+
+![Pulse endpoint JSON with passing database, cron and system checks, and a skipped host status check](docs/handbook/images/endpoint-response.png)
 
 ## Documentation
 

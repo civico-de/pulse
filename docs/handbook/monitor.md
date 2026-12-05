@@ -121,6 +121,8 @@ A configuration problem clears once the rule is fixed, a log problem once the wi
 
 The message appears on a spike of possible duplicate contacts. It counts contacts created within the last `pulse_duplicates_window_days`, 7 by default, that share an email address with an existing contact. A window of 0 or less falls back to 7 days.
 
+![CiviCRM System Status warning showing the number of possible duplicates, the threshold and a pair of contact IDs](images/duplicate-warning.png)
+
 What counts as a spike depends on the site. The check compares the count with the normal per window, the median of the previous twelve windows, and fails at `pulse_duplicates_factor` times that normal, 3 by default. It never fails below `pulse_duplicates_threshold`, 5 by default, so a new site without history does not alert on its first duplicate. `pulse_duplicates_baseline` sets the normal by hand instead of measuring it. Factor 0 leaves only the threshold. Duplicates that were merged since drop out of the history, so the measured normal counts the ones nobody merged.
 
 A few are normal, because duplicate matching rightly creates a new contact when names conflict. A spike means that a form or an import bypasses the matching. The detail names up to five pairs of contact IDs, never email addresses. Those are personal data, and status messages travel through monitoring channels.

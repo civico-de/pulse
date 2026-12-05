@@ -121,6 +121,8 @@ Ein Konfigurationsproblem verschwindet, sobald die Regel repariert ist, ein Logp
 
 Der Check schlägt bei einer Häufung möglicher doppelter Kontakte fehl. Er zählt Kontakte, die innerhalb der letzten `pulse_duplicates_window_days` angelegt wurden, standardmäßig 7, und eine E-Mail-Adresse mit einem bestehenden Kontakt teilen. Ein Fenster von 0 oder weniger fällt auf 7 Tage zurück.
 
+![Warnung im CiviCRM-Systemstatus mit Anzahl möglicher Dubletten, Schwellwert und einem Paar von Kontakt-IDs](images/duplicate-warning.png)
+
 Was eine Häufung ist, hängt von der Seite ab. Der Check vergleicht die Zahl mit dem Normalwert pro Fenster, dem Median der zwölf vorherigen Fenster, und schlägt beim `pulse_duplicates_factor`-fachen dieses Normalwerts fehl, standardmäßig dem Dreifachen. Unter `pulse_duplicates_threshold`, standardmäßig 5, schlägt er nie fehl, damit eine neue Seite ohne Vorgeschichte nicht beim ersten Duplikat meldet. `pulse_duplicates_baseline` legt den Normalwert von Hand fest, statt ihn zu messen. Faktor 0 lässt nur den Schwellwert übrig. Inzwischen zusammengeführte Duplikate fallen aus der Vorgeschichte heraus, der gemessene Normalwert zählt also die, die niemand zusammengeführt hat.
 
 Einige sind normal, denn die Dublettenprüfung legt zu Recht einen neuen Kontakt an, wenn die Namen nicht zusammenpassen. Eine Häufung bedeutet, dass ein Formular oder ein Import die Prüfung umgeht. Das Detail nennt bis zu fünf Paare von Kontakt-IDs, nie E-Mail-Adressen. Das sind personenbezogene Daten, und Statusmeldungen laufen über Monitoring-Kanäle.

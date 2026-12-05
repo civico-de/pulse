@@ -42,6 +42,8 @@ Configure your monitor with the same URL and header value. HTTP 200 means
 the enabled checks passed. HTTP 403 means the supplied token is missing or
 incorrect. HTTP 503 means a check failed or pulse has no configured token.
 
+![Pulse endpoint JSON with passing database, cron and system checks, and a skipped host status check](images/endpoint-response.png)
+
 By default, the endpoint fails when cron has not run for 60 minutes. To allow a longer gap, set the limit in minutes:
 
 ```bash

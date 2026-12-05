@@ -38,6 +38,8 @@ curl -i -H "X-Pulse-Token: $pulse_token" https://example.org/civicrm/pulse
 
 Tragen Sie dieselbe URL und denselben Header-Wert im Monitor ein. HTTP 200 bedeutet, dass die aktivierten Prüfungen erfolgreich waren. Bei HTTP 403 fehlt das Token in der Anfrage oder es ist falsch. Bei HTTP 503 ist eine Prüfung fehlgeschlagen oder in pulse ist kein Token hinterlegt.
 
+![JSON-Antwort von Pulse mit erfolgreichen Datenbank-, Cron- und Systemprüfungen und übersprungener Host-Status-Prüfung](images/endpoint-response.png)
+
 Standardmäßig schlägt der Endpunkt fehl, wenn Cron 60 Minuten lang nicht gelaufen ist. Für eine längere Pause setzen Sie die Grenze in Minuten:
 
 ```bash
