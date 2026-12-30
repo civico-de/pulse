@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
+### Fixed
+
+- Changing the CMS update mode or system severity threshold takes effect without waiting for cached results to expire.
+- On Drupal, the fatal error check reads only the latest watchdog entry after counting errors.
+- Disk warnings show a single percent sign for each value.
+
 ## [1.0.0] - 2026-12-05
 
 ### Changed
@@ -52,7 +60,8 @@
 - A host status file through which a host reports backups and other host-side jobs.
 - Support for Standalone, Drupal and WordPress.
 
-[Unreleased]: https://github.com/civico-de/pulse/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/civico-de/pulse/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/civico-de/pulse/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/civico-de/pulse/compare/v0.11.2...v1.0.0
 [0.11.2]: https://github.com/civico-de/pulse/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/civico-de/pulse/compare/v0.11.0...v0.11.1
