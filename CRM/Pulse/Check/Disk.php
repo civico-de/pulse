@@ -36,7 +36,7 @@ class CRM_Pulse_Check_Disk {
       $percent < $minPercent
         ? [
           'status' => 'fail',
-          'detail' => CRM_Pulse_Util::ts('%1%% free (%2 GB) — threshold %3%%', [
+          'detail' => CRM_Pulse_Util::ts('%1% free (%2 GB) — threshold %3%', [
             1 => sprintf('%.1f', $percent),
             2 => sprintf('%.1f', $free / (1024 ** 3)),
             3 => sprintf('%.0f', $minPercent),

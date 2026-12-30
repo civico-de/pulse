@@ -40,8 +40,8 @@ msgid "could not stat filesystem"
 msgstr "Dateisystem konnte nicht abgefragt werden"
 
 #: CRM/Pulse/Check/Disk.php
-msgid "%1%% free (%2 GB) — threshold %3%%"
-msgstr "%1%% frei (%2 GB) — Schwellwert %3%%"
+msgid "%1% free (%2 GB) — threshold %3%"
+msgstr "%1% frei (%2 GB) — Schwellwert %3%"
 
 #: CRM/Pulse/Check/Duplicates.php
 msgid "%1 contact(s) created in the last %2 day(s) share an e-mail with an existing contact (threshold %3), e.g. %4"

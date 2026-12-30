@@ -58,10 +58,11 @@ class CRM_Pulse_Check_CmsUpdates {
     }
 
     $cache = Civi::cache('long');
-    $result = $cache->get(self::CACHE_KEY);
+    $key = self::CACHE_KEY . '_' . $mode;
+    $result = $cache->get($key);
     if (!is_array($result)) {
       $result = self::checkHost($mode);
-      $cache->set(self::CACHE_KEY, $result, self::CACHE_TTL);
+      $cache->set($key, $result, self::CACHE_TTL);
     }
     /** @var array<string, mixed> $result */
     return $result;

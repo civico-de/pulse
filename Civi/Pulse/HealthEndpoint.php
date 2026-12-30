@@ -149,7 +149,8 @@ class HealthEndpoint {
     }
 
     $cache = \Civi::cache('long');
-    $result = $cache->get('pulse_system_check');
+    $key = 'pulse_system_check_' . $minSeverity;
+    $result = $cache->get($key);
     if (!is_array($result)) {
       try {
         $failing = [];
@@ -178,7 +179,7 @@ class HealthEndpoint {
         ];
       }
       // Ein Fail nur kurz cachen, sonst hält ein transienter Fehler 5 Minuten rot.
-      $cache->set('pulse_system_check', $result, $result['status'] === 'ok' ? 300 : 60);
+      $cache->set($key, $result, $result['status'] === 'ok' ? 300 : 60);
     }
     /** @var array<string, mixed> $result */
     return $result;

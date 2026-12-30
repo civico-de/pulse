@@ -64,7 +64,8 @@ class CRM_Pulse_Check_ChecksHeadlessTest extends TestCase implements HeadlessInt
     parent::setUp();
     // Both update checks memoise for hours; every test starts cold.
     \Civi::cache('long')->delete(CRM_Pulse_Check_UpdateFeed::CACHE_KEY);
-    \Civi::cache('long')->delete('pulse_cms_updates_check');
+    \Civi::cache('long')->delete('pulse_cms_updates_check_security');
+    \Civi::cache('long')->delete('pulse_cms_updates_check_all');
   }
 
   protected function tearDown(): void {
@@ -124,6 +125,7 @@ class CRM_Pulse_Check_ChecksHeadlessTest extends TestCase implements HeadlessInt
     $fail = CRM_Pulse_Check_Disk::check();
     self::assertSame('fail', $fail['status']);
     self::assertStringContainsString('threshold 100%', $fail['detail']);
+    self::assertStringNotContainsString('%%', $fail['detail']);
 
     // At (or below) the actual free percentage the check must pass.
     $dir = CRM_Pulse_Util::logDir();
@@ -583,12 +585,16 @@ class CRM_Pulse_Check_ChecksHeadlessTest extends TestCase implements HeadlessInt
     self::assertSame('skipped', CRM_Pulse_Check_CmsUpdates::check()['status']);
 
     // The test stack is Standalone: no Drupal update module, no WP transients.
-    \Civi::cache('long')->delete('pulse_cms_updates_check');
+    \Civi::cache('long')->delete('pulse_cms_updates_check_security');
+    \Civi::cache('long')->delete('pulse_cms_updates_check_all');
     \Civi::settings()->set('pulse_cms_updates_mode', 'security');
     self::assertSame('skipped', CRM_Pulse_Check_CmsUpdates::check()['status']);
 
-    \Civi::cache('long')->set('pulse_cms_updates_check', ['status' => 'fail', 'detail' => 'from the cache']);
+    \Civi::cache('long')->set('pulse_cms_updates_check_security', ['status' => 'fail', 'detail' => 'from the cache']);
     self::assertSame('from the cache', CRM_Pulse_Check_CmsUpdates::check()['detail']);
+
+    \Civi::settings()->set('pulse_cms_updates_mode', 'all');
+    self::assertSame('skipped', CRM_Pulse_Check_CmsUpdates::check()['status']);
   }
 
   /**

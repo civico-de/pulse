@@ -37,7 +37,8 @@ class HealthEndpointHeadlessTest extends TestCase implements HeadlessInterface, 
     // a test opts in.
     \Civi::settings()->set('pulse_max_cron_age', 0);
     \Civi::settings()->set('pulse_min_severity', 'off');
-    \Civi::cache('long')->delete('pulse_system_check');
+    \Civi::cache('long')->delete('pulse_system_check_critical');
+    \Civi::cache('long')->delete('pulse_system_check_warning');
   }
 
   /**
@@ -156,9 +157,12 @@ class HealthEndpointHeadlessTest extends TestCase implements HeadlessInterface, 
     self::assertContains($first['checks']['system']['status'], ['ok', 'fail']);
 
     // Second call must come from the 5-minute cache, not a fresh run.
-    $cached = \Civi::cache('long')->get('pulse_system_check');
+    $cached = \Civi::cache('long')->get('pulse_system_check_critical');
     self::assertIsArray($cached);
     self::assertSame($cached['status'], $this->evaluate(self::TOKEN)['checks']['system']['status']);
+
+    \Civi::settings()->set('pulse_min_severity', 'warning');
+    self::assertSame('warning', $this->evaluate(self::TOKEN)['checks']['system']['min_severity']);
   }
 
   public function testPulseMessagesNeverFailTheEndpoint(): void {

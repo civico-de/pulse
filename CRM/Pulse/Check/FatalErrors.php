@@ -72,7 +72,7 @@ class CRM_Pulse_Check_FatalErrors {
       return ['status' => 'ok'];
     }
     $statement = $db->query(
-      "SELECT message, variables FROM {watchdog} WHERE type = 'php' AND severity <= :sev AND timestamp >= :since ORDER BY wid DESC",
+      "SELECT message, variables FROM {watchdog} WHERE type = 'php' AND severity <= :sev AND timestamp >= :since ORDER BY wid DESC LIMIT 1",
       [':sev' => self::DRUPAL_MAX_SEVERITY, ':since' => $since],
     );
     $latest = is_object($statement) && method_exists($statement, 'fetchAssoc') ? $statement->fetchAssoc() : NULL;
